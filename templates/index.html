@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <form method="POST" class="text-center mt-4">
+    <input type="text" name="city" placeholder="Enter city name" class="form-control w-50 mx-auto mb-3" required>
+    <button type="submit" class="btn btn-primary">Get Weather</button>
+  </form>
+
+  {% if weather %}
+    {% if weather.error %}
+      <div class="alert alert-danger mt-3 text-center">{{ weather.error }}</div>
+    {% else %}
+      <div class="card mx-auto mt-4" style="width: 18rem;">
+        <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" class="card-img-top" alt="Weather icon">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ weather.city }}</h5>
+          <p class="card-text">{{ weather.description|capitalize }}</p>
+          <p>🌡️ {{ weather.temperature }} °C</p>
+          <p>💧 Humidity: {{ weather.humidity }}%</p>
+        </div>
+      </div>
+    {% endif %}
+  {% endif %}
+{% endblock %}
